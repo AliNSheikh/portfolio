@@ -1175,6 +1175,65 @@
               "unit": ""
             }
           ]
+        },
+        {
+          "id": "item-6cee89cc-bd6",
+          "title": "YouTube Music Promotion Campaign",
+          "subtitle": "",
+          "description": "",
+          "body": "Planned and managed a targeted Google Ads video campaign to promote a music release on YouTube, focusing on increasing video visibility, generating qualified advertising views, and maximizing audience reach within the Lebanese market.\n\nThe campaign ran for 13 days, from August 11 to August 23, 2026, using a performance-oriented advertising approach to balance exposure, view acquisition, and advertising costs.\n\nCampaign Strategy & Execution\n\nThe campaign focused on leveraging YouTube's video advertising ecosystem to introduce the music content to a broader audience in Lebanon. Performance was monitored through Google Ads reporting, with particular attention to impressions, TrueView views, view rate, engagement rate, and cost efficiency.\n\nThe campaign's performance data provided insights into audience response and the relationship between advertising exposure, video views, and campaign expenditure.\n\nCampaign Performance\n\n720,541 Impressions — Generated substantial advertising exposure across the campaign period.\n47,305 TrueView Views — Delivered more than 47K paid video views.\n6.57% TrueView View Rate — The reported proportion of eligible impressions that resulted in a view.\n6.86% Engagement Rate — The engagement rate reported in the campaign data.\nAED 635.78 Total Ad Spend — The total advertising cost for the campaign.\nAED 0.88 Average CPM — Average cost per 1,000 impressions.\nAED 0.28 Average CPC — Average cost per click.\n13-Day Campaign Duration — August 11–23, 2026.\nTarget Market: Lebanon — Geographic focus of the advertising campaign.\n\nResults & Performance Analysis\n\nThe campaign generated 47,305 TrueView views from 720,541 impressions, with a total advertising expenditure of AED 635.78. This represents an average advertising cost of approximately AED 0.0135 per reported TrueView view, based on the total spend divided by the total views.\n\nThe combination of impression volume, video views, and cost metrics provides a measurable overview of campaign delivery and advertising efficiency. Tracking these indicators helped evaluate the campaign's ability to generate video views while maintaining controlled advertising expenditure.\n\nKey Skills Demonstrated\n\nGoogle Ads Campaign Management · YouTube Video Advertising · Audience Targeting · Campaign Performance Analysis · Paid Media Optimization · Digital Advertising Reporting",
+          "image": "uploads/Gemini-Generated-Image-29ubb329ubb329ub-408a0f46-1615-49a3-9b1a-cc13c32ccd61.jpg",
+          "imageAlt": "campaign results",
+          "images": [],
+          "statsFile": "",
+          "url": "https://docs.google.com/spreadsheets/d/12KJBcIQwWeOfWLaPdhL4aKjpA5v1r8cy8SNSzEwMBwg/edit?usp=drive_link",
+          "buttonLabel": "View Report",
+          "icon": "sparkles",
+          "status": "published",
+          "featured": true,
+          "company": "Artist Charbel Chalhoub",
+          "location": "",
+          "startDate": "",
+          "endDate": "",
+          "current": false,
+          "issuer": "",
+          "issueDate": "",
+          "credentialId": "",
+          "platform": "Google",
+          "period": "10/08/2026 - 23/08/2026",
+          "role": "",
+          "category": "",
+          "slug": "youtube-music-promotion-campaign",
+          "date": "",
+          "updatedDate": "",
+          "seoTitle": "YouTube Ads Campaign Case Study | Ali N Sheikh | Reports",
+          "seoDescription": "Explore a Google Ads music for Charbel Chalhoub's promotion campaign in Lebanon that generated 47.3K YouTube views and 720K impressions in 13 days.",
+          "canonicalUrl": "",
+          "socialImage": "",
+          "indexable": true,
+          "previewMode": "image",
+          "metrics": [
+            {
+              "label": "Results",
+              "value": "129,979",
+              "unit": "Link Clicks"
+            },
+            {
+              "label": "CPM",
+              "value": "0.01",
+              "unit": "AED"
+            },
+            {
+              "label": "Impressions",
+              "value": "1,264,737",
+              "unit": ""
+            },
+            {
+              "label": "Reach",
+              "value": "779,316",
+              "unit": ""
+            }
+          ]
         }
       ]
     },
@@ -2520,6 +2579,14 @@
       "path": "uploads/Gemini-Generated-Image-canyw7canyw7cany-b909ae14-19c1-4922-95a3-489bc6577b4f.jpg",
       "type": "image/jpeg",
       "size": 1569811,
+      "alt": ""
+    },
+    {
+      "id": "media-f10c4764-235",
+      "name": "Gemini_Generated_Image_29ubb329ubb329ub.jpeg",
+      "path": "uploads/Gemini-Generated-Image-29ubb329ubb329ub-408a0f46-1615-49a3-9b1a-cc13c32ccd61.jpg",
+      "type": "image/jpeg",
+      "size": 372323,
       "alt": ""
     }
   ]
