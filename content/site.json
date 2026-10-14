@@ -1214,23 +1214,23 @@
           "previewMode": "image",
           "metrics": [
             {
-              "label": "Results",
-              "value": "129,979",
-              "unit": "Link Clicks"
-            },
-            {
-              "label": "CPM",
-              "value": "0.01",
+              "label": "Cost",
+              "value": "636",
               "unit": "AED"
             },
             {
+              "label": "TrueView Views Rate",
+              "value": "6.57",
+              "unit": "%"
+            },
+            {
               "label": "Impressions",
-              "value": "1,264,737",
+              "value": "720,541",
               "unit": ""
             },
             {
-              "label": "Reach",
-              "value": "779,316",
+              "label": "TrueView Views",
+              "value": "47,305",
               "unit": ""
             }
           ]
