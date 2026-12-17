@@ -2249,7 +2249,46 @@
       "showInNav": true,
       "navLabel": "Articles",
       "layout": "grid",
-      "items": []
+      "items": [
+        {
+          "id": "item-f3f97884-9b2",
+          "title": "Most Ad Accounts Don't Have a Creative Problem. They Have a Signal Problem.",
+          "subtitle": "",
+          "description": "",
+          "body": "\n## Most ad accounts don't have a creative problem. They have a signal problem.\n\nWhen results drop, the first reaction is usually \"we need new ads.\" Sometimes that's true. More often, the conversion signal you send to Meta and Google is teaching the algorithm to optimise for the wrong thing.\n\nThe algorithm decides who sees your ads\n\nMeta's Advantage+ and Google's Performance Max now decide who sees your ads. They're very good at finding more of whatever you tell them to find. So the real question is: what are you telling them?\n\n3 signal mistakes I keep seeing in ad accounts\n\n1. Optimising for a cheap event instead of a valuable one\nLink clicks and landing page views are cheap and plentiful, so the algorithm finds people who click, not people who buy. Optimise for purchases or qualified leads.\n\n2. Tracking that double-counts or misses conversions\nA common example: the Meta pixel and the Conversions API both send purchases without deduplication. The platform sees two sales where there was one, and learns from bad data.\n\n3. Treating every lead as equal\nIf every form fill counts the same, the platform learns to find form-fillers, not buyers.\n\nHow to fix your conversion signal\nSet up server-side tracking: the Conversions API on Meta and enhanced conversions on Google.\nUse one clean primary conversion per goal, so the algorithm knows exactly what success looks like.\nSend qualified leads or sales back to the platforms with offline conversion imports or CRM integrations.\nBetter ads still matter, but they can't fix a bad signal\n\nCreative is still important. But even the best ad can't make up for an algorithm chasing the wrong goal.\n\nWhich event do you optimise your main campaign for, and why? Get in touch if you'd like a second pair of eyes on your tracking setup.",
+          "image": "uploads/Post-1-image-1080-x-1350-d5a39bf3-2089-4c78-9efc-fb6b98d922c7.png",
+          "imageAlt": "Most ad accounts don't have a creative problem, they have a signal problem. Lists 3 signal mistakes in paid ads.",
+          "images": [],
+          "statsFile": "",
+          "url": "",
+          "buttonLabel": "",
+          "icon": "sparkles",
+          "status": "published",
+          "featured": false,
+          "company": "",
+          "location": "",
+          "startDate": "",
+          "endDate": "",
+          "current": false,
+          "issuer": "",
+          "issueDate": "",
+          "credentialId": "",
+          "platform": "",
+          "period": "",
+          "role": "",
+          "category": "conversion signal Meta Google Ads",
+          "slug": "ad-account-signal-problem",
+          "date": "2026-12-17",
+          "updatedDate": "",
+          "seoTitle": "Ad Account Signal Problems: Fix Meta & Google Ads Results",
+          "seoDescription": "Results dropping on Meta or Google Ads? Before you make new ads, fix your conversion signal. Here are 3 common tracking mistakes and how to fix each one.",
+          "canonicalUrl": "",
+          "socialImage": "uploads/Post-1-image-1080-x-1350-d5a39bf3-2089-4c78-9efc-fb6b98d922c7.png",
+          "indexable": true,
+          "previewMode": "image",
+          "metrics": []
+        }
+      ]
     },
     {
       "id": "testimonials",
@@ -2283,14 +2322,6 @@
       "path": "uploads/ali-sheikh-cv.pdf",
       "type": "application/pdf",
       "size": 495411,
-      "alt": ""
-    },
-    {
-      "id": "favicon-file",
-      "name": "Portfolio favicon",
-      "path": "uploads/favicon.png",
-      "type": "image/png",
-      "size": 12198,
       "alt": ""
     },
     {
@@ -2587,6 +2618,14 @@
       "path": "uploads/Gemini-Generated-Image-29ubb329ubb329ub-408a0f46-1615-49a3-9b1a-cc13c32ccd61.jpg",
       "type": "image/jpeg",
       "size": 372323,
+      "alt": ""
+    },
+    {
+      "id": "media-be3dd882-e9a",
+      "name": "Post 1 image (1080 x 1350).png",
+      "path": "uploads/Post-1-image-1080-x-1350-d5a39bf3-2089-4c78-9efc-fb6b98d922c7.png",
+      "type": "image/png",
+      "size": 4103506,
       "alt": ""
     }
   ]
