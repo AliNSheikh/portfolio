@@ -1,4 +1,5 @@
 import MarkdownIt from "markdown-it";
+import { linkedInPost } from "./linkedin";
 import {
   allArticles,
   allCampaigns,
@@ -280,8 +281,11 @@ export function validateDocument(input: unknown): SiteDocument {
     );
   const slugs = new Set<string>();
   for (const article of allArticles(site)) {
-    if (!article.title.trim() || !article.body.trim())
+    if (!article.title.trim() ||
+      (article.articleSource !== "linkedin" && !article.body.trim()))
       throw new Error("Published articles need a title and article body.");
+    if (article.articleSource === "linkedin" && !linkedInPost(article.linkedinPost))
+      throw new Error("LinkedIn articles need a valid public LinkedIn post URL or its original iframe embed code. Use the post's Embed this post option, not a profile or shortened link.");
     if (!/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u.test(article.slug))
       throw new Error(
         "Published articles need a URL slug made of words separated by hyphens.",

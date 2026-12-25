@@ -317,6 +317,8 @@ const buttonLabels: Record<string, string> = {
   visitInstagram: "Visit Instagram",
   viewCertificate: "View certificate",
   readArticle: "Read article",
+  readOnLinkedIn: "Read on LinkedIn",
+  linkedinPost: "LinkedIn post",
   allArticles: "All articles",
   viewCode: "View code",
   viewResult: "View campaign result",

@@ -84,6 +84,12 @@ Instagram cards accept a public profile or post URL, screenshot, description, ro
 
 Write the body with the Markdown toolbar. Choose a unique slug such as `google-ads-campaign-optimization`. Arabic slugs are supported. For a published article, the build creates an actual HTML file at `/portfolio/articles/your-slug/index.html`.
 
+For a LinkedIn post, open **Articles → Add item** (or edit an existing article), then select **Article format → LinkedIn post**. Paste a public post URL or its iframe code into **LinkedIn post URL or iframe embed code**. To get the official code on LinkedIn desktop, open the post's **… → Embed this post → Embed full post → Copy code**. Set the title and unique slug as usual, then **Publish website**. The article card shows a clickable embedded preview; it opens your portfolio article page, which contains the full embed, any text you add, and a **Read on LinkedIn** link.
+
+The height is taken from pasted iframe code and can be adjusted from 300 to 3000 pixels. Width adapts to the screen. **Full post text / article body** is optional for LinkedIn articles: paste your post text there to make it readable outside the iframe and available in your page's static HTML. Text and images are not scraped or imported automatically. Existing written articles retain their format, content, and URLs. Switching format keeps your existing text and cover image. The LinkedIn button label can be changed in **Branding → Public labels & buttons**.
+
+Only eligible public posts with embedding enabled can display. Private/deleted posts, short `lnkd.in` links, profile links, and direct `/pulse/` article links cannot be turned into post embeds. For an article shared on LinkedIn, use the public feed post's embed code. LinkedIn also restricts certain post types, including multi-photo posts and reposts with commentary. The direct LinkedIn link remains available when an embed cannot load. Editor Preview intentionally shows a placeholder instead of contacting LinkedIn. [LinkedIn's embedding instructions](https://www.linkedin.com/help/linkedin/answer/a529065/embed-content-from-the-linkedin-feed)
+
 Set a custom SEO title and meta description if desired. Otherwise the article title template and summary are used. The cover image is used for social sharing unless you select another sharing image. Leave Canonical URL empty for original articles. HTML entered into Markdown is displayed as text.
 
 Keep a published slug stable to preserve bookmarks and search links. Changing a slug creates a new address and removes the old article page; automatic redirects are not included. Deleting or setting an article back to Draft removes it from the generated public pages on the next successful deployment.
@@ -175,7 +181,7 @@ Do not open `index.html` directly by double-clicking it. The source needs Vite, 
 | Website still shows old content | Wait for the latest successful Actions deployment. Check for a failed build and try a hard refresh. Saving a draft alone does not publish text changes. |
 | “Repository changed” | Export your current document, reload from GitHub, and reapply the needed changes. The editor prevents overwriting another editor’s changes. |
 | A certificate will not publish | Add its title, image, and HTTPS verification link, then mark it Published. |
-| An article will not publish | Add a title, body, and unique valid slug. Check other published articles for the same slug. |
+| An article will not publish | Add a title and unique valid slug. Written articles need a body; LinkedIn articles need a supported public post URL or original iframe code. Check other published articles for the same slug. |
 | Section is not showing | Enable Show this section and ensure it contains a Published item. Navigation visibility is a separate control. |
 | An iframe is blank | The destination may block embedding. Use a screenshot and the Visit Website button. |
 | An upload is rejected | Check file type and the 8 MB limit. Convert SVG to PNG. Very large images are better compressed before uploading. |

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Icon } from "./icons";
 import { SplashScreen } from "./splash";
+import { linkedInPost } from "./linkedin";
 import {
   allArticles,
   allCampaigns,
@@ -837,13 +838,56 @@ function InstagramCard({ item: i }: { item: ContentItem }) {
     </article>
   );
 }
+function LinkedInFrame({ article, compact = false }: { article: ContentItem; compact?: boolean }) {
+  const { site, image, basePath, preview } = useSite();
+  const [failedSource, setFailedSource] = useState("");
+  const post = linkedInPost(article.linkedinPost);
+  if (!post) return null;
+  return (
+    <div className={"linkedin-frame " + (compact ? "linkedin-card-preview" : "linkedin-full-post")}>
+      {!preview && failedSource !== post.embedUrl ? (
+        <iframe
+          src={post.embedUrl}
+          title={`${article.title} — LinkedIn post`}
+          height={article.linkedinHeight}
+          width="100%"
+          loading="lazy"
+          tabIndex={compact ? -1 : undefined}
+          aria-hidden={compact || undefined}
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          onError={() => setFailedSource(post.embedUrl)}
+        />
+      ) : (
+        <div className="linkedin-placeholder">
+          {article.image && <img src={image(article.image)} alt={article.imageAlt || article.title} loading="lazy" />}
+          <Icon name="linkedin" size={30} />
+          <p>{preview ? "LinkedIn post appears on the published website." : "Read this post using the LinkedIn link below."}</p>
+        </div>
+      )}
+      {compact && (
+        <a
+          className="linkedin-card-open"
+          href={articlePath(article.slug, basePath)}
+          aria-label={`${label(site, "readArticle", "Read article")}: ${article.title}`}
+        >
+          <span>{label(site, "readArticle", "Read article")} <ArrowUpRight size={17} /></span>
+        </a>
+      )}
+    </div>
+  );
+}
+
 export function ArticleCards({ items }: { items: ContentItem[] }) {
   const { site, image, basePath } = useSite();
   return (
     <div className="article-grid">
       {items.map((i) => (
         <article className="article-card" key={i.id}>
-          {i.image && (
+          {i.articleSource === "linkedin" ? (
+            <LinkedInFrame article={i} compact />
+          ) : i.image && (
             <a href={articlePath(i.slug, basePath)} className="article-cover">
               <img
                 src={image(i.image)}
@@ -854,6 +898,9 @@ export function ArticleCards({ items }: { items: ContentItem[] }) {
           )}
           <div className="card-body">
             <p className="card-meta">
+              {i.articleSource === "linkedin" && (
+                <span className="linkedin-source"><Icon name="linkedin" size={14} /> {label(site, "linkedinPost", "LinkedIn post")} · </span>
+              )}
               {[i.category, dateLabel(i.date)].filter(Boolean).join(" · ")}
             </p>
             <h3 dir="auto">
@@ -865,9 +912,9 @@ export function ArticleCards({ items }: { items: ContentItem[] }) {
                 {i.buttonLabel || label(site, "readArticle", "Read article")}
                 <ArrowUpRight size={16} />
               </a>
-              <span>
+              {(i.articleSource !== "linkedin" || i.body.trim()) && <span>
                 {readingTime(i.body)} {label(site, "minuteRead", "min read")}
-              </span>
+              </span>}
             </div>
           </div>
         </article>
@@ -1090,6 +1137,7 @@ function Footer() {
 }
 function ArticlePage({ article }: { article: ContentItem }) {
   const { site, basePath, image } = useSite();
+  const linkedin = article.articleSource === "linkedin" ? linkedInPost(article.linkedinPost) : null;
   return (
     <main id="main" className="article-page site-width">
       <a className="text-link" href={basePath + "articles/"}>
@@ -1108,11 +1156,23 @@ function ArticlePage({ article }: { article: ContentItem }) {
           {site.profile.name}
           <span>·</span>
           {dateLabel(article.date)}
-          <span>·</span>
-          {readingTime(article.body)} {label(site, "minuteRead", "min read")}
+          {(!linkedin || article.body.trim()) && <>
+            <span>·</span>
+            {readingTime(article.body)} {label(site, "minuteRead", "min read")}
+          </>}
         </div>
       </header>
-      {article.image && (
+      {linkedin && (
+        <section className="linkedin-article" aria-label={label(site, "linkedinPost", "LinkedIn post")}>
+          <LinkedInFrame article={article} />
+          <OutLink href={linkedin.postUrl} className="text-link linkedin-original-link">
+            <Icon name="linkedin" size={18} />
+            {label(site, "readOnLinkedIn", "Read on LinkedIn")}
+            <ArrowUpRight size={17} />
+          </OutLink>
+        </section>
+      )}
+      {!linkedin && article.image && (
         <img
           className="article-hero-image"
           src={image(article.image)}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Plus, Trash2, X } from "lucide-react";
 import type { ContentItem, SectionType } from "../model";
 import { slugify } from "../safe";
+import { linkedInPost } from "../linkedin";
 import { spreadsheetAccept } from "./media";
 import {
   Card,
@@ -229,6 +230,45 @@ export function ItemEditor({
             )}
             {isArticle && (
               <>
+                <SelectField
+                  label="Article format"
+                  value={item.articleSource}
+                  onChange={(v) => onChange({ articleSource: v as ContentItem["articleSource"] })}
+                  options={[
+                    { value: "written", label: "Written article" },
+                    { value: "linkedin", label: "LinkedIn post" },
+                  ]}
+                  hint="Both formats open a dedicated article page on your portfolio."
+                />
+                {item.articleSource === "linkedin" && (
+                  <>
+                    <TextField
+                      label="LinkedIn post URL or iframe embed code"
+                      value={item.linkedinPost}
+                      area
+                      required
+                      maxLength={5000}
+                      onChange={(value) => {
+                        const post = linkedInPost(value);
+                        onChange({ linkedinPost: value, ...(post?.height ? { linkedinHeight: post.height } : {}) });
+                      }}
+                      hint={item.linkedinPost.trim() && !linkedInPost(item.linkedinPost)
+                        ? "This is not a supported post. On LinkedIn, open a public post → … → Embed this post → Embed full post → Copy code."
+                        : "Paste a public post link or use LinkedIn → … → Embed this post → Embed full post → Copy code. The card opens your article page; the page includes a Read on LinkedIn link."}
+                    />
+                    <TextField
+                      label="LinkedIn embed height (pixels)"
+                      value={String(item.linkedinHeight)}
+                      type="number"
+                      onChange={(value) => onChange({ linkedinHeight: Number(value) })}
+                      hint="Use 300–3000 pixels. The height from pasted embed code is used automatically; increase it for a long post. Width adapts to the screen."
+                    />
+                    <p className="field-hint field-wide">
+                      Add the post text below for visitors and search engines to read when the embed is unavailable.
+                      Text is not imported automatically. Public posts must allow embedding; unsupported or deleted posts may not display.
+                    </p>
+                  </>
+                )}
                 {field("category", "Category")}
                 {field("date", "Publication date", { type: "date" })}
                 {field("updatedDate", "Last updated (optional)", {
@@ -257,7 +297,9 @@ export function ItemEditor({
               "articles",
             ].includes(type) && (
               <MarkdownField
-                label={isArticle ? "Article body" : "Details"}
+                label={isArticle
+                  ? item.articleSource === "linkedin" ? "Full post text / article body (optional)" : "Article body"
+                  : "Details"}
                 value={item.body}
                 onChange={(v) => onChange({ body: v })}
                 basePath={basePath}

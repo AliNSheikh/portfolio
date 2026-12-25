@@ -72,6 +72,15 @@ test("a complete production build creates crawlable HTML, rejects broken SEO art
       },
       {
         ...newItem(),
+        title: "LinkedIn build article",
+        slug: "linkedin-build",
+        articleSource: "linkedin",
+        linkedinPost: '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:1234567890123456789" height="900" width="504" title="Embedded post"></iframe>',
+        linkedinHeight: 900,
+        body: "Full LinkedIn post text is present in static HTML.",
+      },
+      {
+        ...newItem(),
         title: "دليل التسويق",
         slug: "دليل-التسويق",
         body: "محتوى المقال للتحقق من دعم اللغة العربية.",
@@ -181,6 +190,14 @@ test("a complete production build creates crawlable HTML, rejects broken SEO art
     );
     assert.match(builtSitemap, /build-verification/);
     assert.match(builtSitemap, /build-campaign/);
+    assert.match(builtSitemap, /articles\/linkedin-build\//);
+    assert.doesNotMatch(builtSitemap, /linkedin\.com/);
+    const linkedin = await readFile(join(directory, "dist/articles/linkedin-build/index.html"), "utf8");
+    assert.match(linkedin, /Full LinkedIn post text is present in static HTML/);
+    assert.match(linkedin, /src="https:\/\/www.linkedin.com\/embed\/feed\/update\/urn:li:share:1234567890123456789"/);
+    assert.match(linkedin, /Read on LinkedIn/);
+    assert.match(linkedin, /rel="canonical" href="https:\/\/alinsheikh.github.io\/portfolio\/articles\/linkedin-build\/"/);
+    assert.match(home, /class="linkedin-card-open" href="\/portfolio\/articles\/linkedin-build\/"/);
     assert.match(
       await readFile(join(directory, "dist/sitemap.txt"), "utf8"),
       /build-campaign/,
